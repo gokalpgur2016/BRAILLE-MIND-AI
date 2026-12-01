@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bm_bg"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnBackResearch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:backgroundTint="@color/bm_surface"
+                    android:text="Ana Ekran"
+                    android:textColor="@color/bm_text_primary" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:id="@+id/btnResearchCsv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:backgroundTint="@color/bm_surface_alt"
+                    android:text="CSV Dışa Aktar"
+                    android:textColor="@color/bm_teal"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Bilimsel Araştırma (TÜBİTAK 2204-B)"
+                android:textColor="@color/bm_text_primary"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/researchSetupPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Anonim Katılımcı Kodu"
+                    android:textColor="@color/bm_text_secondary"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/editResearchCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:inputType="text"
+                    android:text="KAT-001"
+                    android:textColor="@color/bm_text_primary" />
+
+                <RadioGroup
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+
+                    <RadioButton
+                        android:id="@+id/radioMethodA"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:checked="true"
+                        android:text="Yöntem A — Standart Öğrenme"
+                        android:textColor="@color/bm_text_primary" />
+
+                    <RadioButton
+                        android:id="@+id/radioMethodB"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="Yöntem B — Uyarlanabilir (Hata DNA'sı)"
+                        android:textColor="@color/bm_text_primary" />
+                </RadioGroup>
+
+                <Button
+                    android:id="@+id/btnResearchStart"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="10dp"
+                    android:backgroundTint="@color/bm_teal"
+                    android:text="3 Dakikalık Deney Oturumunu Başlat"
+                    android:textColor="@color/bm_on_teal"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/researchRunPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card_surface"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/txtResearchTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="03:00"
+                    android:textColor="@color/bm_teal"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtResearchTarget"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Hedef Harf: A"
+                    android:textColor="@color/bm_text_primary"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <com.braillemind.ai.view.BrailleCellView
+                    android:id="@+id/researchCell"
+                    android:layout_width="200dp"
+                    android:layout_height="270dp"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/txtResearchFeedback"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/bm_teal"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnResearchClear"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:backgroundTint="@color/bm_surface_alt"
+                        android:text="Temizle"
+                        android:textColor="@color/bm_text_primary" />
+
+                    <Button
+                        android:id="@+id/btnResearchSubmit"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="@color/bm_teal"
+                        android:text="Kaydet ve Sonraki"
+                        android:textColor="@color/bm_on_teal"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnResearchFinish"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:backgroundTint="@color/bm_error_text"
+                        android:text="Bitir"
+                        android:textColor="#0B1220"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Yöntem A vs Yöntem B Özeti"
+                android:textColor="@color/bm_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtResearchSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_card_surface"
+                android:padding="14dp"
+                android:textColor="@color/bm_text_primary"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/include_bottom_nav" />
+
+</LinearLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BrailleMind" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/bm_teal</item>
+        <item name="colorPrimaryVariant">@color/bm_teal_dark</item>
+        <item name="colorOnPrimary">@color/bm_on_teal</item>
+        <item name="colorSecondary">@color/bm_warn</item>
+        <item name="android:windowBackground">@color/bm_bg</item>
+        <item name="android:statusBarColor">@color/bm_navy</item>
+        <item name="android:navigationBarColor">@color/bm_navy</item>
+    </style>
+</resources>

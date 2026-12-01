@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bm_bg"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <Button
+                android:id="@+id/btnBackSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:backgroundTint="@color/bm_surface"
+                android:text="Ana Ekran"
+                android:textColor="@color/bm_text_primary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Ayarlar ve Erişilebilirlik"
+                android:textColor="@color/bm_text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/txtSettingsTtsStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Ses motoru kontrol ediliyor..."
+                    android:textColor="@color/bm_teal"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <CheckBox
+                    android:id="@+id/chkSpeechEnabled"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Sesli Yönlendirme Etkin"
+                    android:textColor="@color/bm_text_primary" />
+
+                <CheckBox
+                    android:id="@+id/chkAutoRead"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Dersleri Otomatik Oku"
+                    android:textColor="@color/bm_text_primary" />
+
+                <TextView
+                    android:id="@+id/txtSettingsRate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Konuşma Hızı: 0.95x"
+                    android:textColor="@color/bm_text_primary" />
+
+                <SeekBar
+                    android:id="@+id/seekSpeechRate"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:max="16" />
+
+                <Button
+                    android:id="@+id/btnSettingsTestTts"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="@color/bm_teal"
+                    android:text="Türkçe Sesi Test Et"
+                    android:textColor="@color/bm_on_teal"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <CheckBox
+                    android:id="@+id/chkDarkTheme"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Koyu Lacivert Tema"
+                    android:textColor="@color/bm_text_primary" />
+
+                <CheckBox
+                    android:id="@+id/chkReducedMotion"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Animasyonları Azalt (Düşük Hareket)"
+                    android:textColor="@color/bm_text_primary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Yazı Boyutu"
+                    android:textColor="@color/bm_text_primary"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <RadioButton
+                        android:id="@+id/radioFontNormal"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="Normal"
+                        android:textColor="@color/bm_text_primary" />
+
+                    <RadioButton
+                        android:id="@+id/radioFontLarge"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="Büyük"
+                        android:textColor="@color/bm_text_primary" />
+
+                    <RadioButton
+                        android:id="@+id/radioFontXLarge"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="Çok Büyük"
+                        android:textColor="@color/bm_text_primary" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_notice_box"
+                android:padding="12dp"
+                android:text="Erişilebilirlik Hatırlatması: Ekrandaki görsel kareler gerçek kabartma Braille değildir; sesli eğitim ve dokunsal materyallerle birlikte kullanılmalıdır."
+                android:textColor="@color/bm_warn_text"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnSettingsReset"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:backgroundTint="@color/bm_error_text"
+                android:text="İlerlemeyi Sıfırla"
+                android:textColor="#0B1220"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtSettingsResetDone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_feedback_success"
+                android:padding="10dp"
+                android:text="Tüm ilerleme verileri sıfırlandı."
+                android:textColor="@color/bm_success_text"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/include_bottom_nav" />
+
+</LinearLayout>

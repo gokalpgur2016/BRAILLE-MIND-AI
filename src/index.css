@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --bm-bg-canvas: #f8fafc;
+    --bm-bg-card: #ffffff;
+    --bm-bg-elevated: #eff4f9;
+    --bm-border: #cbd5e1;
+    --bm-accent: #0891b2;
+    --bm-success: #16a34a;
+    --bm-warn: #d97706;
+    --bm-text: #0f172a;
+    --bm-text-muted: #475569;
+    font-family: var(--font-sans);
+  }
+
+  html.dark {
+    --bm-bg-canvas: #0b1220;
+    --bm-bg-card: #172338;
+    --bm-bg-elevated: #1e2e49;
+    --bm-border: #263854;
+    --bm-accent: #22d3ee;
+    --bm-success: #22c55e;
+    --bm-warn: #f59e0b;
+    --bm-text: #f8fafc;
+    --bm-text-muted: #cbd5e1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.font-scale-normal {
+    font-size: 16px;
+  }
+
+  html.font-scale-large {
+    font-size: 18px;
+  }
+
+  html.font-scale-xlarge {
+    font-size: 20px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bm-bg-canvas);
+    color: var(--bm-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* High-contrast mode overrides using semantic accessibility classes */
+  html.high-contrast body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  html.dark.high-contrast body {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  html.high-contrast .hc-surface {
+    border: 2px solid #000000;
+    background-color: #ffffff;
+  }
+
+  html.dark.high-contrast .hc-surface {
+    border: 2px solid #ffffff;
+    background-color: #000000;
+  }
+
+  /* Accessible visible focus ring for keyboard & TalkBack navigation */
+  :focus-visible {
+    outline: 3px solid #22d3ee;
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Explicit Chromium 59-safe surface & layout utilities (hex colors, no oklch/backdrop-filter) */
+.bm-canvas {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html.dark .bm-canvas {
+  background-color: #0b1220;
+  color: #f8fafc;
+}
+
+.bm-card {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+}
+
+html.dark .bm-card {
+  background-color: #172338;
+  border: 1px solid #263854;
+  color: #f8fafc;
+}
+
+.bm-card-elevated {
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+}
+
+html.dark .bm-card-elevated {
+  background-color: #1c2b45;
+  border: 1px solid #2c4061;
+}
+
+.bm-topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+html.dark .bm-topbar {
+  background-color: #0b1220;
+  border-bottom: 1px solid #1f2e47;
+}
+
+.bm-bottomnav {
+  background-color: #ffffff;
+  border-top: 1px solid #cbd5e1;
+}
+
+html.dark .bm-bottomnav {
+  background-color: #111c30;
+  border-top: 1px solid #263854;
+}
+
+.bm-smooth-press {
+  transition: transform 0.16s ease, opacity 0.16s ease, border-color 0.16s ease;
+}
+
+.bm-smooth-press:active {
+  transform: scale(0.98);
+}
+
+/* Reduced motion compliance (OS preference + explicit in-app setting) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* A4 Print Styles for Worksheets */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    display: block !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}

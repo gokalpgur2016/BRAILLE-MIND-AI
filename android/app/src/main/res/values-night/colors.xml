@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bm_bg">#0B1220</color>
+    <color name="bm_surface">#172338</color>
+    <color name="bm_surface_alt">#1E2E49</color>
+    <color name="bm_navy">#0B1220</color>
+    <color name="bm_teal">#22D3EE</color>
+    <color name="bm_teal_dark">#06B6D4</color>
+    <color name="bm_on_teal">#0B1220</color>
+    <color name="bm_text_primary">#F8FAFC</color>
+    <color name="bm_text_secondary">#CBD5E1</color>
+    <color name="bm_border">#263854</color>
+    <color name="bm_success">#22C55E</color>
+    <color name="bm_success_bg">#0B2E22</color>
+    <color name="bm_success_text">#86EFAC</color>
+    <color name="bm_warn">#F59E0B</color>
+    <color name="bm_warn_bg">#33200B</color>
+    <color name="bm_warn_text">#FDE68A</color>
+    <color name="bm_error_text">#FCA5A5</color>
+    <color name="bm_nav_inactive">#94A3B8</color>
+</resources>
